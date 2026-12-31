@@ -1,5 +1,6 @@
 ---
 title: Posts
+summary: "The posts archive on Eungang Choi’s personal website."
 cms_exclude: true
 
 # View.

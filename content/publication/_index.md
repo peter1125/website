@@ -1,5 +1,6 @@
 ---
 title: Publications
+summary: "Research by Eungang Choi (최은강) on verbal autopsy, the openVA toolkit and COVerAGE-DB, with abstracts, citations and links to the papers."
 cms_exclude: true
 
 # View.

@@ -1,0 +1,24 @@
+{{- $page := .page -}}
+{{- $authors := slice -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" site.Home.Permalink) "name" "Eungang Choi" -}}
+{{- range $page.Params.authors -}}
+  {{- if or (eq . "admin") (eq . (index $person "name")) -}}
+    {{- $authors = $authors | append $person -}}
+  {{- else if eq . ($page.Params.profile_group_author | default "") -}}
+    {{- $authors = $authors | append (dict "@type" "Organization" "name" . "member" $person) -}}
+  {{- else if ne . "and others" -}}
+    {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $paper := dict
+  "@context" "https://schema.org" "@type" "ScholarlyArticle"
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" $page.Permalink)
+  "headline" $page.Title "description" .summary "author" $authors
+  "isPartOf" (dict "@type" "Periodical" "name" ($page.Params.publication | plainify))
+  "datePublished" ($page.Date.Format "2006-01-02")
+-}}
+{{- with $page.Params.doi -}}
+  {{- $paper = merge $paper (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)
+    "sameAs" (printf "https://doi.org/%s" .)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $paper | jsonify | safeJS }}</script>
