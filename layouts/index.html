@@ -2,27 +2,31 @@
 {{- $profile := site.GetPage "/authors/admin" -}}
 {{- $contact := (site.GetPage "/home").Resources.GetMatch "contact.md" -}}
 {{- $editorial := site.Data.editorial -}}
-{{- $portrait := ($profile.Resources.GetMatch "avatar.*").Fill "640x760 Center q85" -}}
+{{- $photo := $profile.Resources.GetMatch "avatar.*" -}}
+{{- $portrait := $photo.Fill "640x760 Center q85" -}}
+{{- $small := $photo.Fill "384x456 Center webp q82" -}}
+{{- $large := $photo.Fill "640x760 Center webp q82" -}}
+{{- $title := printf "%s · %s | %s" $profile.Title $profile.Params.name_ko $profile.Params.role -}}
 {{- $description := site.Params.marketing.seo.description -}}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }} · Korea GTM Lead at Articul8 AI</title>
+  <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   <meta name="theme-color" content="#203c32">
   <meta name="author" content="{{ $profile.Title }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.Title }}">
-  <meta property="og:title" content="{{ site.Title }} · Korea GTM Lead at Articul8 AI">
+  <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ $portrait.Permalink }}">
   <meta property="og:image:alt" content="Portrait of {{ $profile.Title }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@{{ site.Params.marketing.seo.twitter }}">
-  <meta name="twitter:title" content="{{ site.Title }} · Korea GTM Lead at Articul8 AI">
+  <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $description }}">
   <meta name="twitter:image" content="{{ $portrait.Permalink }}">
   <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
@@ -44,6 +48,7 @@
     "sameAs" (slice "https://linkedin.com/in/peter1125" "https://github.com/peter1125" "https://scholar.google.com/citations?user=ONfbbeoAAAAJ&hl=en")
   }}
   {{ $page := dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" $profile.Title
+    "description" $description "inLanguage" (slice "en" "ko")
     "dateModified" $profile.Params.profile_updated "mainEntity" (dict "@id" (index $person "@id")) }}
   <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $page $person) | jsonify | safeJS }}</script>
   {{ partial "analytics/google_analytics" . }}
@@ -70,8 +75,12 @@
           <div class="actions"><a class="button" href="#selected-work">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ "uploads/cv.pdf" | relURL }}">View CV (PDF) <span aria-hidden="true">↗</span></a></div>
         </div>
         <figure class="portrait">
-          <img src="{{ $portrait.RelPermalink }}" alt="{{ $profile.Title }}" width="640" height="760" fetchpriority="high">
-          <figcaption><span>{{ $profile.Title }}</span><span>Seoul, Korea</span></figcaption>
+          <picture>
+            <source type="image/webp" srcset="{{ $small.RelPermalink }} 384w, {{ $large.RelPermalink }} 640w"
+              sizes="(max-width: 408px) calc(100vw - 48px), (max-width: 600px) 360px, (max-width: 800px) calc(38.1vw - 33px), (max-width: 1050px) calc(35.56vw - 46px), (max-width: 1280px) calc(35.56vw - 73px), 383px">
+            <img src="{{ $portrait.RelPermalink }}" alt="{{ $profile.Title }}" width="640" height="760" fetchpriority="high">
+          </picture>
+          <figcaption><span>{{ $profile.Title }} · <span lang="ko">{{ $profile.Params.name_ko }}</span></span><span>Seoul, Korea</span></figcaption>
         </figure>
       </section>
       <div class="focus-strip" id="skills" aria-label="Areas of focus"><span class="focus-label">Areas of focus</span>{{ range $editorial.focus }}<span>{{ . }}</span>{{ end }}</div>
@@ -91,6 +100,9 @@
         <div class="section-heading"><h2 id="publications-title">Research &amp; publications</h2><a class="text-link" href="https://scholar.google.com/citations?user=ONfbbeoAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></div>
         {{ range where site.RegularPages.ByDate.Reverse "Section" "publication" }}
         <a class="publication-row" href="{{ .RelPermalink }}"><span class="publication-year">{{ .Date.Format "2006" }}</span><div><h3>{{ .Title }}</h3><p>{{ .Params.publication | plainify }}</p></div><span class="publication-arrow" aria-hidden="true">↗</span></a>
+        {{ end }}
+        {{ with site.GetPage "/publication" }}
+        <a class="text-link" href="{{ .RelPermalink }}">Publication archive <span aria-hidden="true">↗</span></a>
         {{ end }}
       </section>
     </main>

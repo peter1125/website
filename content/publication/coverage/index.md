@@ -4,6 +4,7 @@ authors:
 - Tim Riffe
 - Enrique Acosta
 - the COVerAGE-DB team
+profile_group_author: "the COVerAGE-DB team"
 author_notes:
 - 
 date: "2021-05-15T00:00:00Z"
@@ -25,7 +26,7 @@ publication_short: ""
 abstract: COVerAGE-DB aims to provide global coverage of key demographic aspects of the COVID-19 pandemic as it unfolds in an up-to-date, transparent and open-access format. COVerAGE-DB offers data with standardized count measures by sex and harmonized age groups, which is a necessary but not sufficient condition to allow comparisons between populations at national and subnational scales.
 
 # Summary. An optional shortened abstract.
-summary: 
+summary: "COVerAGE-DB harmonizes COVID-19 case and death counts by age and sex across populations. Eungang Choi contributed as a member of the research team."
 tags:
 - COVID-19
 - Demography

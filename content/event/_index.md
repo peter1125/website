@@ -1,5 +1,6 @@
 ---
 title: Recent & Upcoming Talks
+summary: "Recent and upcoming talks by Eungang Choi."
 cms_exclude: true
 
 # View.

@@ -40,7 +40,8 @@ img { max-width: 100%; }
 .portrait { margin: 0; position: relative; padding-top: 18px; isolation: isolate; }
 .portrait:before { content: ""; position: absolute; top: 0; right: -18px; bottom: 37px; width: 90%; border: 1px solid #c0c9b8; z-index: -1; }
 .portrait img { width: 100%; height: auto; aspect-ratio: 640/760; display: block; object-fit: cover; filter: saturate(.72); }
-.portrait figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 9px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); padding-top: 14px; }
+.portrait figcaption :lang(ko) { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+.portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 9px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); padding-top: 14px; }
 .focus-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 22px; padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 11px; color: var(--muted); }
 .focus-strip .focus-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--ink); }
 .section { padding: 60px 0; }
@@ -60,6 +61,7 @@ h2 { font: normal 40px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -1
 .about-heading h2 { max-width: 290px; margin-top: 20px; }
 .profile-date { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
 .biography p { margin: 0 0 21px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.biography p:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 .biography a:not(.text-link) { text-decoration: underline; text-decoration-color: #aebba5; }
 .publication-row { display: grid; grid-template-columns: 60px 1fr 22px; gap: 24px; border-top: 1px solid var(--line); padding: 24px 0; }
 .publication-year, .publication-row p { color: var(--muted); font-size: 12px; }
@@ -98,8 +100,17 @@ h2 { font: normal 40px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -1
   .wrap { padding: 0 28px; }
   .site-header { display: block; padding: 25px 0 17px; }
   .wordmark { font-size: 25px; }
-  .navigation { margin-top: 14px; gap: 23px; justify-content: space-between; flex-wrap: wrap; }
-  .navigation .nav-contact { border-bottom: 0; padding-bottom: 10px; }
+  .navigation { margin-top: 10px; gap: 0 16px; justify-content: space-between; flex-wrap: wrap; font-size: .875rem; }
+  .navigation a, .social-links a, .text-link, .site-footer > a {
+    display: inline-flex; align-items: center; gap: .35em; min-width: 44px; min-height: 44px;
+  }
+  .navigation a { padding: 6px 0; }
+  .navigation .nav-contact { border: 0; padding-bottom: 6px; }
+  .actions { gap: 12px 16px; flex-wrap: wrap; }
+  .actions .button { padding-inline: 12px; gap: 8px; }
+  .text-link, .button, .social-links { font-size: .8125rem; }
+  .site-footer { align-items: center; }
+  .site-footer > a { flex-shrink: 0; }
   .hero { gap: 30px; padding: 47px 0; grid-template-columns: 1.3fr .8fr; }
   .hero h1 { font-size: 48px; letter-spacing: -2px; }
   .intro { font-size: 14px; }
@@ -114,7 +125,8 @@ h2 { font: normal 40px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -1
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 24px; }
-  .navigation { gap: 5px 17px; justify-content: flex-start; font-size: 11px; }
+  .navigation { justify-content: flex-start; }
+  .biography p { font-size: .9375rem; line-height: 1.8; }
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 41px 0; }
   .hero h1 { font-size: clamp(42px, 10.6vw, 62px); letter-spacing: -2px; }
   .intro { font-size: 15px; max-width: 440px; }
@@ -131,12 +143,18 @@ h2 { font: normal 40px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -1
   .work-card h3 { font-size: 30px; margin-top: 20px; }
   .publication-row { grid-template-columns: 36px 1fr 14px; gap: 12px; padding: 21px 0; }
   .publication-row h3 { font-size: 20px; }
-  .publication-row p, .publication-year { font-size: 10px; }
+  .publication-row p, .publication-year { font-size: 12px; }
   .contact { padding: 45px 0; }
   .contact h2 { font-size: 36px; }
   .contact-email { font-size: 16px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
-  .site-footer { font-size: 9px; gap: 15px; }
+  .site-footer { font-size: 12px; gap: 15px; }
+}
+/* Keep reading order and the same five links, with a deliberate 3 + 2 layout. */
+@media (max-width: 500px) {
+  .navigation { display: grid; grid-template-columns: auto auto 1fr; gap: 0 14px; justify-items: start; }
+  .navigation .nav-contact { grid-column: 2 / -1; }
+  .navigation a { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
